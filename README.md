@@ -1,7 +1,7 @@
 # ⚡ powerHELPER
 **a little Home Assistant integration for power flows**
 
-[![HACS Badge](https://img.shields.io/badge/HACS-custom-orange?style=flat-square&logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz)
+[![HACS Badge](https://img.shields.io/badge/HACS-default-41BDF5?style=flat-square&logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz)
 [![GitHub Release](https://img.shields.io/github/v/release/Dennis90BW/ha-power-helper?style=flat-square&logo=github)](https://github.com/Dennis90BW/ha-power-helper/releases)
 [![GitHub License](https://img.shields.io/github/license/Dennis90BW/ha-power-helper?style=flat-square)](https://github.com/Dennis90BW/ha-power-helper?tab=MIT-1-ov-file)
 [![Installs Badge](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.power_helper.total&suffix=%20installs&style=flat-square&logo=home-assistant&logoColor=white&label=usage)](https://analytics.home-assistant.io/)
@@ -49,10 +49,11 @@ This is my first GitHub project, and the custom integration was created with the
 
 ### 🔹 Marketplace (recommended)
 
-1. Open the **Marketplace** (before HA 2026.11: **HACS**)
-2. Search for **powerHELPER**
-3. Click **Download**
-4. Restart Home Assistant
+1. Click the button, or open **Settings → Marketplace** (before HA 2026.11: **HACS**) and search for **powerHELPER**
+2. Click **Download**
+3. Restart Home Assistant
+
+[![Open powerHELPER in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Dennis90BW&repository=ha-power-helper)
 
 ---
 
@@ -66,11 +67,11 @@ This is my first GitHub project, and the custom integration was created with the
 
 ## ⚙️ Configuration
 
-1. **Settings → Devices & Services**
-2. **Add Integration**
-3. Select **powerHELPER**
-4. Set device name
-5. Select your power sensors
+1. Click the button, or open **Settings → Devices & Services → Add Integration** and select **powerHELPER**
+2. Set device name
+3. Select your power sensors
+
+[![Add the powerHELPER integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=power_helper)
 
 ---
 
