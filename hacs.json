@@ -1,4 +1,6 @@
 {
   "name": "powerHELPER",
-  "homeassistant": "2025.12.0"
+  "homeassistant": "2025.12.0",
+  "zip_release": true,
+  "filename": "power_helper.zip"
 }

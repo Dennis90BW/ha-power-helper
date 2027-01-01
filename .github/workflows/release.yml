@@ -1,0 +1,39 @@
+name: Release ZIP
+
+# Baut power_helper.zip und hängt sie an das Release. hacs.json verweist darauf:
+# Ohne diese Datei lässt sich die Version im Marketplace nicht installieren.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag des Releases, falls die ZIP nachgereicht werden muss (z. B. 2.1.2)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: "ubuntu-latest"
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: "actions/checkout@v7"
+        with:
+          ref: "refs/tags/${{ env.TAG }}"
+          persist-credentials: false
+
+      - name: Build ZIP
+        run: |
+          cd custom_components/power_helper
+          zip -r "$RUNNER_TEMP/power_helper.zip" .
+          unzip -l "$RUNNER_TEMP/power_helper.zip" manifest.json
+
+      - name: Attach ZIP to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload "$TAG" "$RUNNER_TEMP/power_helper.zip" --clobber
