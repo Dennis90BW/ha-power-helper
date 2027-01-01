@@ -6,6 +6,13 @@
 
 ## English
 
+### 2.1.2
+
+#### 🔧 Compatibility
+
+- **Ready for Home Assistant 2027.12:** devices are now registered in a way that future versions still support. The related warning in the log since Home Assistant 2026.12 is gone.
+- 🏷️ **Category "Solar & batteries"** added for the Home Assistant Marketplace.
+
 ### 2.1.1
 
 #### ✨ Card improvements
@@ -73,6 +80,13 @@
 ---
 
 ## Deutsch
+
+### 2.1.2
+
+#### 🔧 Kompatibilität
+
+- **Vorbereitet für Home Assistant 2027.12:** Geräte werden jetzt so angelegt, wie es auch künftige Versionen unterstützen. Die zugehörige Warnung, die seit Home Assistant 2026.12 im Log stand, entfällt.
+- 🏷️ **Kategorie „Solar & Batterien“** für den Home Assistant Marketplace ergänzt.
 
 ### 2.1.1
 

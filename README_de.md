@@ -212,7 +212,7 @@ DC-Sensoren, wie sie beispielsweise von Wechselrichtern direkt aus der PV-Anlage
 
 ## 🧪 Status
 
-Version: **2.1.1**
+Version: **2.1.2**
 
 Getestet mit PV + Akku Systemen
 

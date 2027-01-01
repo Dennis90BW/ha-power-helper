@@ -37,13 +37,15 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities):
     hub: PowerHelperHub = entry.runtime_data
     # Version nur an einer Stelle pflegen: manifest.json
     sw_version = str(async_get_loaded_integration(hass, DOMAIN).version)
-    main_device = DeviceInfo(
-        identifiers={(DOMAIN, entry.entry_id)},
-        name=entry.title,
-        manufacturer="Dennis90BW",
-        model=NAME,
-        sw_version=sw_version,
-    )
+    # Als einfaches dict, weil `**DeviceInfo` ab HA 2026.12 veraltet ist (entfällt mit 2027.12)
+    main_info = {
+        "identifiers": {(DOMAIN, entry.entry_id)},
+        "name": entry.title,
+        "manufacturer": "Dennis90BW",
+        "model": NAME,
+        "sw_version": sw_version,
+    }
+    main_device = DeviceInfo(**main_info)
 
     specs: list[SensorSpec] = []
 
@@ -110,7 +112,7 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities):
     # (`via_device` in DeviceInfo ist ab HA 2026.11 veraltet, `via_device_id`
     # in DeviceInfo gibt es in älteren Versionen noch nicht – dieser Weg geht mit beiden.)
     dev_reg = dr.async_get(hass)
-    main_dev = dev_reg.async_get_or_create(config_entry_id=entry.entry_id, **main_device)
+    main_dev = dev_reg.async_get_or_create(config_entry_id=entry.entry_id, **main_info)
 
     sub_items: list[tuple[str, str, str, list[SensorSpec]]] = [
         (pv.subentry_id, pv.title, f"{NAME} PV", PV_SPECS) for pv in hub.pv
@@ -120,15 +122,15 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities):
 
     sub_entities: dict[str, list[PowerHelperSensor]] = {}
     for sid, title, model, sub_specs in sub_items:
-        device = DeviceInfo(
-            identifiers={(DOMAIN, f"{entry.entry_id}_{sid}")},
-            name=title,
-            manufacturer="Dennis90BW",
-            model=model,
-            sw_version=sw_version,
-        )
+        info = {
+            "identifiers": {(DOMAIN, f"{entry.entry_id}_{sid}")},
+            "name": title,
+            "manufacturer": "Dennis90BW",
+            "model": model,
+            "sw_version": sw_version,
+        }
         sub_dev = dev_reg.async_get_or_create(
-            config_entry_id=entry.entry_id, config_subentry_id=sid, **device
+            config_entry_id=entry.entry_id, config_subentry_id=sid, **info
         )
         if sub_dev.via_device_id != main_dev.id:
             dev_reg.async_update_device(sub_dev.id, via_device_id=main_dev.id)
@@ -137,7 +139,7 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities):
                 hub,
                 SensorSpec(f"{sid}_{s.key}", s.translation_key, s.enabled, s.diagnostic),
                 unique_id=f"{DOMAIN}_{entry.entry_id}_{sid}_{s.key}",
-                device_info=device,
+                device_info=DeviceInfo(**info),
             )
             for s in sub_specs
         ]

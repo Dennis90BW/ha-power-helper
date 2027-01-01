@@ -5,6 +5,9 @@
     "frontend",
     "http"
   ],
+  "categories": [
+    "energy.solar_batteries"
+  ],
   "codeowners": [
     "@Dennis90BW"
   ],
@@ -14,5 +17,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/Dennis90BW/ha-power-helper/issues",
   "requirements": [],
-  "version": "2.1.1"
+  "version": "2.1.2"
 }

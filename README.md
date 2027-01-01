@@ -212,7 +212,7 @@ DC sensors, such as those coming directly from inverters in the PV system or cer
 
 ## 🧪 Status
 
-Version: **2.1.1**
+Version: **2.1.2**
 
 Tested with PV + battery systems
 
